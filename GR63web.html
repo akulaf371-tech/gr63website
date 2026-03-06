@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George Russell's Shawarma & Kebab</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Шапка с неоном */
+        header {
+            background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: shine 20s linear infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            text-shadow: 3px 3px 0px #d32f2f;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: #ffd700;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle fill="%23ff6b35" opacity="0.1" cx="200" cy="300" r="300"/><circle fill="%23f7931e" opacity="0.1" cx="1000" cy="100" r="200"/></svg>');
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .driver-badge {
+            display: inline-block;
+            background: #d32f2f;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+        
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        h1 .highlight {
+            color: #ff6b35;
+            display: block;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+        }
+        
+        /* Меню */
+        .menu-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .menu-item {
+            background: linear-gradient(145deg, #1e2a4a 0%, #16213e 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            position: relative;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: #ff6b35;
+        }
+        
+        .menu-image {
+            height: 200px;
+            background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+        }
+        
+        .menu-content {
+            padding: 30px;
+        }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .menu-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            color: #ff6b35;
+        }
+        
+        .menu-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .menu-description {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .order-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .order-btn:hover {
+            background: #ff6b35;
+            color: white;
+        }
+        
+        /* Особенности */
+        .features {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            padding: 100px 20px;
+        }
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            background: rgba(255,107,53,0.1);
+            border-color: rgba(255,107,53,0.3);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ff6b35;
+        }
+        
+        .feature p {
+            color: #888;
+        }
+        
+        /* Футер */
+        footer {
+            background: #0a0a14;
+            padding: 60px 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255,107,53,0.2);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+        
+        .social-links {
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 15px;
+            font-size: 1.5rem;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+        
+        .copyright {
+            color: #444;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+        }
+        
+        .copyright span {
+            color: #ff6b35;
+        }
+        
+        /* Анимация для эмодзи */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">GR<span>63</span> KEBAB</div>
+            <nav>
+                <ul>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="driver-badge">🏎️ Пилот Mercedes-AMG F1</div>
+            <h1>
+                GEORGE RUSSELL'S
+                <span class="highlight">SHAWRAMA & KEBAB</span>
+            </h1>
+            <p class="tagline">"Скорость на трассе, вкус в каждом куске!"</p>
+            <a href="#menu" class="cta-button">Заказать сейчас</a>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">🏁 НАШЕ МЕНЮ</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-image floating">🥙</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Pole Position Shawarma</h3>
+                        <span class="menu-price">450₽</span>
+                    </div>
+                    <p class="menu-description">Классическая шаурма с курицей, свежими овощами, фирменным соусом и скоростью пит-стопа!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image floating" style="animation-delay: 0.5s;">🌯</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Fastest Lap Kebab</h3>
+                        <span class="menu-price">520₽</span>
+                    </div>
+                    <p class="menu-description">Сочный кебаб из баранины с острым соусом. Настолько быстрый, что успеваешь съесть до следующего поворота!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image floating" style="animation-delay: 1s;">🍖</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Grand Prix Platter</h3>
+                        <span class="menu-price">890₽</span>
+                    </div>
+                    <p class="menu-description">Микс из шашлыка, кебаба и шаурмы. Для настоящих чемпионов с большим аппетитом!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image floating" style="animation-delay: 1.5s;">🥗</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Safety Car Salad</h3>
+                        <span class="menu-price">380₽</span>
+                    </div>
+                    <p class="menu-description">Свежий овощной салад для тех, кто следит за формой. Лёгкий, но сытный выбор!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image floating" style="animation-delay: 2s;">🍟</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Pit Stop Fries</h3>
+                        <span class="menu-price">250₽</span>
+                    </div>
+                    <p class="menu-description">Хрустящий картофель фри с паприкой и чесночным соусом. Идеальная остановка!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image floating" style="animation-delay: 2.5s;">🥤</div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3 class="menu-name">Championship Cola</h3>
+                        <span class="menu-price">150₽</span>
+                    </div>
+                    <p class="menu-description">Освежающий напиток с лимоном и мятой. Победный глоток после каждого круга!</p>
+                    <button class="order-btn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Скорость доставки</h3>
+                <p>Быстрее пит-стопа в Формуле-1. Гарантируем доставку за 30 минут или следующий заказ бесплатно!</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h3>Чемпионское качество</h3>
+                <p>Только отборные ингредиенты и секретные рецепты от самого Джорджа Расселла.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔥</div>
+                <h3>Огненный вкус</h3>
+                <p>Наши соусы разработаны для настоящих гонщиков — острые, дерзкие и незабываемые.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏎️</div>
+                <h3>Стиль Mercedes</h3>
+                <p>Элегантная подача в фирменных цветах серебристой стрелы.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">GR63 KEBAB</div>
+            <p>Фастфуд с духом Формулы-1</p>
+            <div class="social-links">
+                <a href="#">📱</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+                <a href="#">▶️</a>
+            </div>
+            <p>📍 Адрес: Трасса Сочи Автодром, Пит-лейн №63</p>
+            <p>📞 Телефон: 8-800-GR-KEBAB</p>
+            <div class="copyright">
+                <p>© 2024 George Russell's Shawarma & Kebab. <span>Keep Pushing!</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollContent({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Эффект для кнопок
+        document.querySelectorAll('.order-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.textContent = '✓ Добавлено!';
+                this.style.background = '#4caf50';
+                this.style.borderColor = '#4caf50';
+                setTimeout(() => {
+                    this.textContent = 'В корзину';
+                    this.style.background = 'transparent';
+                    this.style.borderColor = '#ff6b35';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
